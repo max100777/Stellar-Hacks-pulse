@@ -1,0 +1,1 @@
+-- Supabase PostgreSQL seed file (populated in Phase 5).

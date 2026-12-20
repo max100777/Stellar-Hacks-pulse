@@ -1,0 +1,27 @@
+{
+  "name": "pulse-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PULSE — Decentralized sports prediction exchange on Stellar & Soroban",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @pulse/web dev",
+    "dev:api": "pnpm --filter @pulse/api dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "contract:build": "stellar contract build --manifest-path contracts/pulse_market/Cargo.toml",
+    "contract:test": "cargo test --manifest-path contracts/pulse_market/Cargo.toml",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
+  }
+}
