@@ -30,6 +30,54 @@ export interface SportsDataProvider {
   fetchFixtureResult(externalEventId: string): Promise<SportsFixture | null>;
 }
 
+// --- API responses (documented in docs/API.md) ---
+
+export interface Sport {
+  code: string;
+  name: string;
+}
+
+export interface Team {
+  id: string;
+  name: string;
+}
+
+export interface SportEvent {
+  id: string;
+  /** Where the fixture came from. "mock" means demo data. */
+  provider: string;
+  sport: Sport;
+  league: string;
+  homeTeam: Team;
+  awayTeam: Team;
+  startsAt: string;
+  status: SportsFixture["status"];
+  homeScore: number | null;
+  awayScore: number | null;
+}
+
+export interface Market {
+  id: string;
+  question: string;
+  mechanism: MarketMechanism;
+  status: MarketStatus;
+  outcome: Outcome | null;
+  opensAt: string;
+  closesAt: string;
+  /** Null until the market exists on Stellar. Betting is impossible until then. */
+  onChain: { contractId: string; marketId: string } | null;
+  event: SportEvent;
+}
+
+export interface ItemResponse<T> {
+  data: T;
+}
+
+export interface ListResponse<T> {
+  data: T[];
+  pagination: { limit: number; offset: number; total: number };
+}
+
 /**
  * Computes Brier Score: BS = average((predicted_probability - actual_outcome)^2).
  * Lower is better (0.0 = perfect calibration, 1.0 = worst possible).

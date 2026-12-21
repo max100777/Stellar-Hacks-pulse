@@ -23,6 +23,13 @@ pnpm install
 pnpm typecheck
 pnpm test
 
+# Load demo fixtures and draft markets. First run the files in supabase/migrations
+# in the Supabase SQL editor, and fill in the Supabase values in apps/api/.env
+pnpm db:seed
+
+# Run the API on http://localhost:4000
+pnpm dev:api
+
 # Build Next.js & Fastify apps
 pnpm build
 

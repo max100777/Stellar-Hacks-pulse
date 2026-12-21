@@ -1,25 +1,23 @@
 import Fastify from "fastify";
 import cors from "@fastify/cors";
+import type { Env } from "./config/env.js";
+import { createDependencies, type Dependencies } from "./dependencies.js";
+import { registerErrorHandling } from "./middleware/error-handler.js";
+import { catalogRoutes } from "./routes/catalog.js";
+import { healthRoutes } from "./routes/health.js";
 
-export function buildApp() {
+export function buildApp(env: Env, deps: Dependencies = createDependencies(env)) {
   const app = Fastify({
     logger: {
-      level: process.env.API_LOG_LEVEL ?? "info",
+      level: env.API_LOG_LEVEL,
     },
   });
 
-  app.register(cors, {
-    origin: process.env.CORS_ORIGIN ?? "http://localhost:3000",
-  });
+  registerErrorHandling(app);
+  app.register(cors, { origin: env.CORS_ORIGIN });
 
-  app.get("/api/v1/health", async () => {
-    return {
-      status: "ok",
-      service: "pulse-api",
-      network: process.env.NEXT_PUBLIC_STELLAR_NETWORK ?? "TESTNET",
-      timestamp: new Date().toISOString(),
-    };
-  });
+  app.register(healthRoutes, { prefix: "/api/v1", env });
+  app.register(catalogRoutes, { prefix: "/api/v1", deps });
 
   return app;
 }

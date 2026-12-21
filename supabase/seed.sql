@@ -1,1 +1,1 @@
--- Supabase PostgreSQL seed file (populated in Phase 5).
+-- Demo data is loaded with `pnpm db:seed` (apps/api/src/scripts/seed.ts), not from this file.

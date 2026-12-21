@@ -1,11 +1,18 @@
 import { buildApp } from "./app.js";
+import { loadEnv, loadEnvFile, type Env } from "./config/env.js";
 
-const port = Number(process.env.PORT ?? 4000);
-const host = process.env.HOST ?? "0.0.0.0";
+let env: Env;
+try {
+  loadEnvFile();
+  env = loadEnv();
+} catch (err) {
+  console.error(err instanceof Error ? err.message : err);
+  process.exit(1);
+}
 
-const app = buildApp();
+const app = buildApp(env);
 
-app.listen({ port, host }).catch((err) => {
+app.listen({ port: env.PORT, host: env.HOST }).catch((err) => {
   app.log.error(err);
   process.exit(1);
 });

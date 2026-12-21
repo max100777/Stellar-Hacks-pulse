@@ -10,11 +10,13 @@
   },
   "scripts": {
     "dev:web": "pnpm --filter @pulse/web dev",
-    "dev:api": "pnpm --filter @pulse/api dev",
+    "dev:api": "pnpm build:packages && pnpm --filter @pulse/api dev",
     "build": "pnpm -r build",
+    "build:packages": "pnpm --filter \"./packages/*\" build",
     "lint": "pnpm -r lint",
-    "typecheck": "pnpm -r typecheck",
-    "test": "pnpm -r test",
+    "typecheck": "pnpm build:packages && pnpm -r typecheck",
+    "test": "pnpm build:packages && pnpm -r test",
+    "db:seed": "pnpm build:packages && pnpm --filter @pulse/api db:seed",
     "contract:build": "stellar contract build --manifest-path contracts/pulse_market/Cargo.toml",
     "contract:test": "cargo test --manifest-path contracts/pulse_market/Cargo.toml",
     "format": "prettier --write ."
