@@ -14,4 +14,10 @@ pub enum PulseError {
     AlreadyClaimed = 8,
     InsufficientLiquidity = 9,
     MathOverflow = 10,
+    WrongMarketKind = 11,
+    SlippageExceeded = 12,
+    InsufficientShares = 13,
+    InsufficientCollateral = 14,
+    NoWinningStake = 15,
+    InvalidToken = 16,
 }
