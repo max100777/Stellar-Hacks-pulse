@@ -1,55 +1,65 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Activity, Menu, Wallet, X } from "lucide-react";
+import { Activity, Menu, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { WalletConnect } from "@/components/wallet/WalletConnect";
+import { isLiveMode, ENV } from "@/config/env";
+import { cn } from "@/components/ui/card";
 
 const NAV_LINKS = [
-  { href: "/", label: "Terminal" },
+  { href: "/", label: "Home" },
+  { href: "/dashboard", label: "Dashboard" },
   { href: "/markets", label: "Markets" },
   { href: "/portfolio", label: "Portfolio" },
-  { href: "/leaderboard", label: "Leaderboard" },
-  { href: "/profile", label: "Profile" },
-  { href: "/admin", label: "Admin" },
+  { href: "/history", label: "History" },
 ];
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+  const live = isLiveMode();
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-400/15 bg-[#060913]/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600/20 border border-blue-500/40 text-blue-400">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-500/40 bg-blue-600/20 text-blue-400">
               <Activity className="h-4 w-4" />
             </div>
             <span className="text-lg font-bold tracking-tight text-white">PULSE</span>
-            <Badge variant="violet" className="hidden sm:inline-flex">
-              TESTNET
+            <Badge variant={live ? "yes" : "violet"} className="hidden sm:inline-flex">
+              {live ? ENV.stellarNetwork.toUpperCase() : "MOCK MODE"}
             </Badge>
           </Link>
 
           <nav className="hidden md:flex items-center gap-1">
-            {NAV_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-400 transition-colors hover:bg-slate-800/60 hover:text-slate-100"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {NAV_LINKS.map((item) => {
+              const active =
+                item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    "rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
+                    active
+                      ? "bg-slate-800/90 text-white"
+                      : "text-slate-400 hover:bg-slate-800/50 hover:text-slate-100",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
         </div>
 
-        <div className="flex items-center gap-3">
-          <Button variant="secondary" className="hidden sm:inline-flex" disabled>
-            <Wallet className="h-4 w-4 text-blue-400" />
-            <span>Wallet (Phase 3)</span>
-          </Button>
+        <div className="flex items-center gap-2.5">
+          <WalletConnect />
           <button
             type="button"
             aria-label="Toggle navigation"
